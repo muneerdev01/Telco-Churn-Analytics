@@ -1,4 +1,4 @@
-﻿"""
+"""
 Enterprise Telecom Customer Churn Analytics Dashboard
 A premium executive BI experience built on top of the existing churn model workflow.
 """
@@ -313,7 +313,7 @@ def build_insights(df, leaderboard):
 
 
 def render_sidebar(resources, theme):
-    st.sidebar.markdown("<div class='sidebar-card'><h2 style='margin:0;'>📞 Telco BI</h2><p class='muted-text' style='margin:0.2rem 0 0;'>Executive churn intelligence suite</p></div>", unsafe_allow_html=True)
+    st.sidebar.markdown("<div class='sidebar-card'><h2 style='margin:0;'> 📞 Telecom Command Center </h2><p class='muted-text' style='margin:0.2rem 0 0;'>Executive churn intelligence suite</p></div>", unsafe_allow_html=True)
 
     nav = st.sidebar.radio(
         "Navigation",
@@ -351,7 +351,7 @@ def render_executive_overview(df, leaderboard, champion_model, preprocessor, the
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: 0.8rem;">
                 <div>
                     <div class="kpi-label">Executive Overview</div>
-                    <h1 style="margin:0.15rem 0 0.2rem; font-size:1.7rem; color:#f8fafc;">Telecom customer churn command center</h1>
+                    <h1 style="margin:0.15rem 0 0.2rem; font-size:1.7rem; color:#f8fafc;"> Telecom Intelligence Suite </h1>
                     <div class="muted-text" style="max-width:720px;">Monitor retention health, business risk, revenue exposure, and the strongest next actions from a single premium dashboard.</div>
                 </div>
                 <div style="background:rgba(37, 99, 235, 0.18); border:1px solid rgba(96,165,250,0.35); padding:0.6rem 0.8rem; border-radius:999px; color:#bfdbfe; font-weight:600;">
