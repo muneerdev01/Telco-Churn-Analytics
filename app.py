@@ -157,6 +157,14 @@ def build_theme_css(theme):
             border-radius: 16px;
             margin-bottom: 0.7rem;
         }
+       .sidebar-card h2{
+            color:#0F172A !important;
+            font-weight:700;
+        }
+
+        .sidebar-card p{
+            color:#64748B !important;
+        }
         .stTabs [data-baseweb="tab-list"] {
             gap: 0.3rem;
         }
@@ -313,7 +321,19 @@ def build_insights(df, leaderboard):
 
 
 def render_sidebar(resources, theme):
-    st.sidebar.markdown("<div class='sidebar-card'><h2 style='margin:0;'> 📞 Telecom Command Center </h2><p class='muted-text' style='margin:0.2rem 0 0;'>Executive churn intelligence suite</p></div>", unsafe_allow_html=True)
+    st.sidebar.markdown(
+        """
+        <div class='sidebar-card'>
+            <h2 style='margin:0; color:#FFFFFF !important; font-weight:700;'>
+                📞 Telecom Command Center
+            </h2>
+            <p style='margin:0.2rem 0 0; color:#CBD5E1;'>
+                Executive churn intelligence suite
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     nav = st.sidebar.radio(
         "Navigation",
@@ -331,9 +351,16 @@ def render_sidebar(resources, theme):
         index=0,
     )
 
-    st.sidebar.markdown("<div class='sidebar-card'><div class='section-title'>Filters</div></div>", unsafe_allow_html=True)
-    return nav
+    st.sidebar.markdown(
+        """
+        <div class='sidebar-card'>
+            <div class='section-title'>Filters</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
+    return nav
 
 def render_executive_overview(df, leaderboard, champion_model, preprocessor, theme):
     churned = df[df["Churn"].astype(str).str.lower() == "yes"]
@@ -351,7 +378,7 @@ def render_executive_overview(df, leaderboard, champion_model, preprocessor, the
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: 0.8rem;">
                 <div>
                     <div class="kpi-label">Executive Overview</div>
-                    <h1 style="margin:0.15rem 0 0.2rem; font-size:1.7rem; color:#f8fafc;"> Telecom Intelligence Suite </h1>
+                    <h1 style="margin:0.15rem 0 0.2rem; font-size:1.7rem; color:#f8fafc;  if theme=="dark" else "#0F172A"> Telecom Intelligence Suite </h1>
                     <div class="muted-text" style="max-width:720px;">Monitor retention health, business risk, revenue exposure, and the strongest next actions from a single premium dashboard.</div>
                 </div>
                 <div style="background:rgba(37, 99, 235, 0.18); border:1px solid rgba(96,165,250,0.35); padding:0.6rem 0.8rem; border-radius:999px; color:#bfdbfe; font-weight:600;">
